@@ -1,0 +1,26 @@
+{
+  "name": "universal-ai-form-filler",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "demo": "vite demo --host 127.0.0.1",
+    "smoke": "node tests/smoke.js",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test && npm run smoke && node tests/ui.js && node tests/scan.js && node tests/profile.js && node tests/integration.js && npm run cloud:test",
+    "cloud:test": "node tests/rls.js && node tests/cloud.js && node tests/platform.js && node tests/cloud.js --managed",
+    "build:managed": "node scripts/build.js --managed"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,10 @@
+# Universal AI Form Filler • design
+
+React popup → activeTab + scripting → isolated, top-frame scanner → worker → local matching → proposed values. Review is a tab bound to the source tab ID and document instance. Only explicit review may replace an existing value, with a stale-value check. The agent never navigates or submits. A debounced observer re-evaluates new controls. Optional host grants enable registered content scripts; origin checks in the worker further restrict access.
+
+The worker owns workspace selection, token rotation, revision checks and profile matching. Local mode uses trusted-only Chrome storage. Cloud mode uses Supabase Auth and PostgREST with owner-only RLS and an in-memory profile snapshot. Site opt-ins are scoped to a single cloud sign-in. See [cloud setup](cloud.md) for trust boundaries and migration. A website can read fields as soon as they change. Sensitive field filtering precedes value reads. Never trust labels, page text, model output, or field IDs as commands. File uploads, closed shadow DOM, protected pages, inaccessible frames, and arbitrary custom widgets require manual handling.
+
+Optional HTTPS FastAPI endpoint → Supabase user validation (or legacy local token) → validated input → SQLite quota repository → replaceable OpenAI provider → constrained proposal. Only send reviewed questions and explicitly selected context. No provider secrets in the bundle. Replace the repository with a PostgreSQL transaction for a multi-instance service.
+
+## Map and workflow
+extension/public: MV3 metadata and icons. extension/src/ui: popup, profile, settings, review. background: storage, matching, worker and site policy. shared: schema and privacy rules. content: DOM scanner, event adapters, observer. backend/app: routes, data model and provider. demo: local sample website. tests and backend/tests: regression checks. scripts: packaging. Vite bundles extension pages, separate builds emit fixed-name worker and isolated script. Run npm run build, load dist unpacked, reload extension and refresh test tabs after edits. See progress.md for gates.

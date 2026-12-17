@@ -1,0 +1,10 @@
+node_modules/
+dist/
+admin-dist/
+*.zip
+.venv/
+.env
+*.sqlite*
+__pycache__/
+*.pem
+*.key

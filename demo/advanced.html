@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><title>Advanced controls</title
+  ><style>
+    body {
+      max-width: 620px;
+      margin: 4rem auto;
+      font: 17px/2 system-ui;
+      color: #213354;
+    }
+    input,
+    textarea {
+      display: block;
+      padding: 10px;
+      font: inherit;
+      width: 90%;
+    }
+  </style>
+  <h1>Advanced controls</h1>
+  <div role="listitem">
+    <div role="heading">Applicant's name *</div>
+    <input aria-label="Your answer" />
+  </div>
+  <label>Country<input list="choices" /></label
+  ><datalist id="choices">
+    <option value="India"></option>
+    <option value="Japan"></option>
+  </datalist>
+  <div role="listitem">
+    <div role="heading">Preferred schedule</div>
+    <div role="listbox" tabindex="0">Pick a time</div>
+  </div>
+  <div id="app"></div>
+  <a href="/">Return to application lab</a>
+  <script type="module" src="/controlled.jsx"></script>
+</html>

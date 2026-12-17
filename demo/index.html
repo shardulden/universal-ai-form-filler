@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Form lab • Universal AI Form Filler</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      background: #f3f6fa;
+      color: #213354;
+      margin: auto;
+      max-width: 740px;
+      padding: 32px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dee5f4;
+      border-radius: 18px;
+      margin: 18px auto;
+      padding: 24px;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    input:not([type="radio"], [type="checkbox"]),
+    select,
+    textarea,
+    button {
+      display: block;
+      border: 1px solid #bdd0e5;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 60%;
+      font: inherit;
+      margin: 6px 0;
+    }
+    button {
+      background: #5342d6;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+  <h1>Application lab</h1>
+  <a href="advanced.html">Advanced examples</a>
+  <p>Local examples · No information is submitted.</p>
+  <form
+    onsubmit="
+      event.preventDefault();
+      window.submitted = true;
+    "
+  >
+    <section>
+      <h2>Contact</h2>
+      <label for="z_97">Name as per official records</label
+      ><input id="z_97" /><label>Email<input type="email" /></label
+      ><input placeholder="Mobile number" type="tel" /><label
+        >Date of birth<input type="date" /></label
+      ><label
+        >Graduation year<input type="number" min="2000" max="2099" /></label
+      ><label
+        >Country<select>
+          <option value="">Choose</option>
+          <option value="IN">India</option>
+          <option value="CA">Canada</option>
+        </select></label
+      >
+      <fieldset>
+        <legend>Degree</legend>
+        <label><input type="radio" name="d" value="b" />Bachelor</label
+        ><label><input type="radio" name="d" value="m" />Master</label>
+      </fieldset>
+      <label><input type="checkbox" />Available weekends</label
+      ><label><input type="checkbox" />I agree to terms</label
+      ><label>Resume<input type="file" /></label>
+    </section>
+    <section>
+      <h2>Dynamic section</h2>
+      <label>City<input id="city" /></label
+      ><label>City<input value="Existing answer" /></label
+      ><textarea aria-label="What are your career goals?"></textarea
+      ><button
+        type="button"
+        onclick="this.outerHTML = '<label>University<input id=uni></label>'"
+      >
+        Next section
+      </button>
+    </section>
+    <section>
+      <h2>Validation</h2>
+      <label>Postal code<input pattern="[0-9]{6}" /></label
+      ><label>Full name<input disabled /></label
+      ><input hidden aria-label="Address" /><input
+        readonly
+        aria-label="Phone"
+      /><label>Verification code<input autocomplete="one-time-code" /></label>
+    </section>
+    <button>Submit locally</button>
+  </form>
+  <form>
+    <label>Card number<input autocomplete="cc-number" /></label>
+  </form>
+</html>
